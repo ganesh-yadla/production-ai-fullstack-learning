@@ -9,7 +9,10 @@ const app = Fastify({
 await app.register(helmet);
 
 await app.register(cors, {
-  origin: false,
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+  ],
 });
 
 app.get("/health", async () => {
